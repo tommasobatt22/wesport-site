@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="We Swim – A.S.D. WE SPORT"
+  description="We Swim: i corsi di nuoto di A.S.D. WE SPORT a Castelfranco Veneto, aperti a tutti, normodotati e persone con disabilità."
+>
+  <Header />
+  <main>
+    <section class="section section--column section--page-head">
+      <div class="section__head">
+        <div class="eyebrow text-sm">Attività</div>
+        <h1 class="title text-3xl"><span class="accent">We</span> Swim</h1>
+        <p class="text-md">
+          <b>A.S.D. WE SPORT organizza corsi in acqua pensati per tutti</b>, persone normodotate e persone con
+          disabilità di ogni tipo, per imparare, allenarsi e crescere insieme, dentro e fuori dalla vasca.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--column">
+      <div class="section__head">
+        <div class="eyebrow text-sm">I corsi</div>
+        <h2 class="title title--md text-2xl">I corsi offerti</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img
+            class="card__img"
+            src="/assets/img/corsi/master-adulti.jpg"
+            alt="Nuotatori del Master Adulti durante un allenamento in piscina"
+          />
+          <div class="card__body">
+            <h3 class="card__title text-lg">Master Adulti</h3>
+            <p class="text-base">
+              Il Master Adulti è molto più di un allenamento: è un percorso che unisce preparazione atletica, tecnica,
+              benessere, passione e spirito di squadra. In palestra ci si prepara, in acqua si dà il massimo, in gara
+              si vive tutto questo insieme.
+            </p>
+            <a href="/contatti" class="link">Scopri di più →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            class="card__img"
+            src="/assets/img/corsi/master-ragazzi.jpg"
+            alt="Ragazzi del Master Ragazzi durante un allenamento di nuoto"
+          />
+          <div class="card__body">
+            <h3 class="card__title text-lg">Master Ragazzi</h3>
+            <p class="text-base">
+              Percorso per ragazze e ragazzi dai 12 ai 18 anni con una buona acquaticità, divisi per livello, che
+              vogliono migliorare la tecnica nei quattro stili. L'allenamento in vasca si unisce alla preparazione in
+              palestra per sviluppare forza, resistenza, coordinazione e capacità aerobiche e anaerobiche. La parte
+              tecnica in sala è strutturata con particolare attenzione alla postura e alla prevenzione degli infortuni.
+              Possibilità di gareggiare in un circuito contro i propri pari.
+            </p>
+            <a href="/contatti" class="link">Scopri di più →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

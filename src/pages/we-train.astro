@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="We Train – A.S.D. WE SPORT"
+  description="We Train: i corsi di movimento e benessere di A.S.D. WE SPORT presso Ex 2 Mulini, dal Pilates al movimento dolce per la terza età."
+>
+  <Header />
+  <main>
+    <section class="section section--column section--page-head">
+      <div class="section__head">
+        <div class="eyebrow text-sm">Attività</div>
+        <h1 class="title text-3xl"><span class="accent">We</span> Train</h1>
+        <p class="text-md">
+          <b>A.S.D. WE SPORT organizza corsi di movimento funzionale e benessere pensati per ogni età</b>, dal
+          Pilates al movimento dolce per la terza età, per ritrovare forza, equilibrio e consapevolezza del proprio
+          corpo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--column">
+      <div class="section__head">
+        <div class="eyebrow text-sm">I corsi</div>
+        <h2 class="title title--md text-2xl">I corsi offerti</h2>
+        <p class="text-base">Tutti i martedì, presso Ex 2 Mulini.</p>
+      </div>
+
+      <div class="courses">
+        <article class="course-card">
+          <h3 class="card__title text-lg">Pilates Funzionale</h3>
+          <div class="course-card__time text-sm">7:00</div>
+          <p class="text-base">
+            Un'attività dinamica che unisce i sani principi motori del Metodo Pilates all'Allenamento Funzionale,
+            migliorando forza, stabilità, equilibrio e coordinazione. Un percorso che combina ritmo e intensità con
+            consapevolezza corporea, controllo posturale e qualità del movimento.
+          </p>
+          <a href="/contatti" class="link">Scopri di più →</a>
+        </article>
+
+        <article class="course-card">
+          <h3 class="card__title text-lg">Pilates Matwork</h3>
+          <div class="course-card__time text-sm">8:00 e 12:50</div>
+          <p class="text-base">
+            Respira, rinforza e ritrova il tuo centro. Il Pilates Matwork è un incontro tra movimento e
+            consapevolezza, in cui ogni gesto diventa un'occasione per ascoltare il corpo, migliorare la flessibilità,
+            mobilità e controllo motorio. Un'attività adatta a chi desidera sentirsi bene, ritrovare leggerezza,
+            equilibrio, energia e dedicarsi un momento che spesso diamo per scontato.
+          </p>
+          <a href="/contatti" class="link">Scopri di più →</a>
+        </article>
+
+        <article class="course-card">
+          <h3 class="card__title text-lg">Movimento Dolce (terza età)</h3>
+          <div class="course-card__time text-sm">9:10</div>
+          <p class="text-base">
+            Muoversi è un modo meraviglioso per continuare a sentirsi attivi e vitali a ogni età. Attraverso esercizi
+            dolci e accessibili, il corso aiuta a mantenere la mobilità, stimolare l'equilibrio e favorire il
+            benessere motorio generale. Un appuntamento fatto di movimento, sorrisi e condivisione.
+          </p>
+          <a href="/contatti" class="link">Scopri di più →</a>
+        </article>
+      </div>
+
+      <address class="contact__list text-base">
+        <div>
+          <a href="tel:+393472831680" class="link-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"></path></svg>
+            +39 347 283 1680 (Elena)
+          </a>
+        </div>
+        <div>
+          <a href="mailto:asdwesport.2026@gmail.com" class="link-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"></path></svg>
+            asdwesport.2026@gmail.com
+          </a>
+        </div>
+      </address>
+    </section>
+  </main>
+  <Footer />
+</Layout>

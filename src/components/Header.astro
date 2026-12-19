@@ -9,11 +9,51 @@
     <span class="nav-toggle__bar"></span>
   </button>
   <nav class="nav" id="nav-menu" aria-label="Principale">
-    <a href="/chi-siamo" class="text-sm">Chi siamo</a>
-    <a href="/missione" class="text-sm">Missione</a>
-    <a href="/#discipline" class="text-sm">Discipline</a>
-    <a href="/contatti" class="btn btn--small text-sm">Contattaci</a>
+    <div class="nav__item nav__item--dropdown">
+      <button type="button" class="nav__trigger text-sm" aria-expanded="false" aria-haspopup="true" aria-controls="dd-associazione">
+        L'associazione
+        <svg class="nav__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="nav__dropdown" id="dd-associazione">
+        <a href="/chi-siamo" class="text-sm">Chi siamo</a>
+        <a href="/missione" class="text-sm">Mission</a>
+        <a href="#" class="text-sm">I beneficiari</a>
+      </div>
+    </div>
+
+    <a href="#" class="text-sm">I nostri valori</a>
+
+    <div class="nav__item nav__item--dropdown">
+      <button type="button" class="nav__trigger text-sm" aria-expanded="false" aria-haspopup="true" aria-controls="dd-attivita">
+        Attività
+        <svg class="nav__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="nav__dropdown" id="dd-attivita">
+        <a href="/we-swim" class="text-sm">We Swim</a>
+        <a href="/we-dance" class="text-sm">We Dance</a>
+        <a href="/we-train" class="text-sm">We Train</a>
+        <a href="#" class="text-sm">Orari e sedi</a>
+      </div>
+    </div>
+
+    <div class="nav__item nav__item--dropdown">
+      <button type="button" class="nav__trigger text-sm" aria-expanded="false" aria-haspopup="true" aria-controls="dd-tesseramento">
+        Tesseramento
+        <svg class="nav__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </button>
+      <div class="nav__dropdown" id="dd-tesseramento">
+        <a href="#" class="text-sm">Come iscriversi</a>
+        <a href="#" class="text-sm">Certificato medico</a>
+      </div>
+    </div>
+
+    <a href="#" class="text-sm">Divisa &amp; materiale tecnico</a>
+    <a href="/#sponsor" class="text-sm">Sponsor</a>
+    <a href="#" class="text-sm">Eventi</a>
   </nav>
+  <div>
+    <a href="/contatti" class="btn btn--small text-sm">Contattaci</a>
+  </div>
 </header>
 
 <script>
@@ -28,15 +68,46 @@
     }).observe(header);
   }
 
+  const dropdowns = Array.from(nav?.querySelectorAll<HTMLElement>('.nav__item--dropdown') ?? []);
+
+  function closeDropdowns() {
+    dropdowns.forEach((item) => {
+      item.classList.remove('nav__item--open');
+      item.querySelector('.nav__trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
   toggle?.addEventListener('click', () => {
     const isOpen = nav?.classList.toggle('nav--open') ?? false;
     toggle.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) closeDropdowns();
+  });
+
+  dropdowns.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('.nav__trigger');
+    trigger?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('nav__item--open');
+      closeDropdowns();
+      if (!isOpen) {
+        item.classList.add('nav__item--open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    }); 
+  });
+
+  document.addEventListener('click', (event) => {
+    if (nav && event.target instanceof Node && !nav.contains(event.target)) closeDropdowns();
   });
 
   nav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       nav.classList.remove('nav--open');
       toggle?.setAttribute('aria-expanded', 'false');
+      closeDropdowns();
     });
+  });
+
+  nav?.querySelectorAll('a[href="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => event.preventDefault());
   });
 </script>

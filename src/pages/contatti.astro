@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+
+const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
 
 <Layout
@@ -14,7 +16,7 @@ import Footer from '../components/Footer.astro';
       <div class="split__text contact__info">
         <div class="eyebrow text-sm">A.S.D. WE SPORT</div>
         <h1 class="title text-3xl">Contattaci</h1>
-        <p class="text-base">Vuoi saperne di più o iscriverti? Scrivici: ti risponderemo il prima possibile.</p>
+        <p class="text-base">Vuoi saperne di più o iscriverti? <br>Scrivici, ti risponderemo il prima possibile.</p>
         <address class="contact__list text-base">
           <div>
             Castelfranco Veneto (TV), <br>
@@ -33,8 +35,15 @@ import Footer from '../components/Footer.astro';
             </a>
           </div>
         </address>
+        <div>
+          
+        </div>
       </div>
       <form id="contact-form" class="form">
+        <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+        <input type="hidden" name="subject" value="Richiesta informazioni dal sito wesport" />
+        <input type="hidden" name="from_name" value="A.S.D. WE SPORT" />
+        <input type="checkbox" name="botcheck" class="field--hidden" tabindex="-1" autocomplete="off" />
         <div class="field">
           <label for="nome" class="text-sm">Nome e cognome</label>
           <input id="nome" name="nome" type="text" autocomplete="name" class="text-base" required />
@@ -47,6 +56,13 @@ import Footer from '../components/Footer.astro';
           <label for="msg" class="text-sm">Messaggio</label>
           <textarea id="msg" name="messaggio" rows="4" class="text-base" required></textarea>
         </div>
+        <div class="field field--checkbox">
+          <input id="privacy" type="checkbox" required />
+          <label for="privacy" class="text-sm">
+            Ho letto e accetto l'<a href="/privacy" class="link" target="_blank" rel="noopener">informativa sulla privacy</a> *
+          </label>
+        </div>
+        <p id="form-status" class="form__status text-sm" role="status" aria-live="polite"></p>
         <button type="submit" class="btn btn--button text-base">Invia richiesta</button>
       </form>
     </section>
@@ -56,18 +72,38 @@ import Footer from '../components/Footer.astro';
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLParagraphElement>('#form-status');
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!status || !submitButton) return;
 
-    const nome = (form.elements.namedItem('nome') as HTMLInputElement).value.trim();
-    const email = (form.elements.namedItem('email') as HTMLInputElement).value.trim();
-    const messaggio = (form.elements.namedItem('messaggio') as HTMLTextAreaElement).value.trim();
+    submitButton.disabled = true;
+    status.textContent = 'Invio in corso…';
+    status.classList.remove('form__status--error', 'form__status--success');
 
-    const subject = `Richiesta informazioni dal sito wesport`;
-    const body = `Nome e cognome: ${nome}\nEmail: ${email}\n\nMessaggio:\n${messaggio}`;
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form),
+      });
+      const result = await response.json();
 
-    window.location.href =
-      `mailto:asdwesport.2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (!result.success) {
+        throw new Error(result.message ?? 'Invio non riuscito');
+      }
+
+      status.textContent = 'Richiesta inviata! Ti risponderemo il prima possibile.';
+      status.classList.add('form__status--success');
+      form.reset();
+    } catch (error) {
+      status.textContent =
+        'Si è verificato un errore durante l\'invio. Riprova oppure scrivici a asdwesport.2026@gmail.com.';
+      status.classList.add('form__status--error');
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 </script>

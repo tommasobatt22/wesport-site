@@ -1,26 +1,10 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
-
-const sponsorsDir = path.join(process.cwd(), 'public/assets/img/sponsor');
-const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.svg', '.webp']);
-
-const sponsors = fs
-  .readdirSync(sponsorsDir)
-  .filter((file) => IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()))
-  .sort()
-  .map((file) => {
-    const base = path.basename(file, path.extname(file));
-    const name =
-      base
-        .replace(/^logo[-_]?/i, '')
-        .replace(/[-_]?logo$/i, '')
-        .split(/[-_]+/)
-        .filter(Boolean)
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ') || base;
-    return { src: `/assets/img/sponsor/${file}`, name };
-  });
+const sponsors = [
+  { name: 'Aquarapid', src: '/assets/img/sponsor/aquarapid-logo.png', url: 'https://www.instagram.com/aquarapidcom?dmpr=d3dtZmk0ZWhocmcy' },
+  { name: 'Elena Parrucchiera', src: '/assets/img/sponsor/logo-elena-parrucchiera.png', url: 'https://www.instagram.com/il_bello_da_elena?lqvp=MXRucGtkNmpqcXFvMw==' },
+  { name: 'Morello Pubblicità', src: '/assets/img/sponsor/m-logo.png', url: 'https://www.instagram.com/pubblicita_morello?evlk=MTU4YWZuYjUzbnM0Zg==' },
+  { name: 'Sunrise', src: '/assets/img/sponsor/sunrise-logo.png', url: 'https://www.instagram.com/sunrise.castelfrancoveneto?cnvx=ZGRhaHlubG9lZmx1' },
+];
 ---
 
 <section id="sponsor" class="section section--column">
@@ -31,9 +15,12 @@ const sponsors = fs
   </div>
   <div class="sponsors">
     {sponsors.map((sponsor) => (
-      <div class="sponsors__item">
-        <img src={sponsor.src} alt={sponsor.name} loading="lazy" />
-      </div>
+      <a href={sponsor.url} class="sponsors__link" target="_blank" rel="noopener noreferrer">
+        <span class="sponsors__item">
+          <img src={sponsor.src} alt={sponsor.name} loading="lazy" />
+        </span>
+        <span class="sponsors__name text-sm">{sponsor.name}</span>
+      </a>
     ))}
   </div>
 </section>
