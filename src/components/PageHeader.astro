@@ -1,0 +1,85 @@
+---
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  crumbs?: Crumb[];
+}
+
+const { eyebrow, crumbs = [] } = Astro.props;
+const hasDescription = Astro.slots.has('description');
+---
+
+<div class="page-head">
+  <nav class="breadcrumbs text-xs" aria-label="Sei qui">
+    <ol>
+      <li><a href="/">Home</a></li>
+      {crumbs.map((crumb, index) => {
+        const isLast = index === crumbs.length - 1;
+        return (
+          <li>
+            <svg class="breadcrumbs__sep" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 6 15 12 9 18"></polyline>
+            </svg>
+            {crumb.href && !isLast ? (
+              <a href={crumb.href}>{crumb.label}</a>
+            ) : (
+              <span aria-current={isLast ? 'page' : undefined}>{crumb.label}</span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+
+  <div class="section__head">
+    <div class="eyebrow text-sm">{eyebrow}</div>
+    <h1 class="title text-3xl"><slot /></h1>
+    {hasDescription && (
+      <p class="text-md"><slot name="description" /></p>
+    )}
+  </div>
+</div>
+
+<style>
+  .page-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .breadcrumbs li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .breadcrumbs a {
+    color: var(--text-muted);
+  }
+  .breadcrumbs a:hover {
+    color: var(--accent);
+  }
+  .breadcrumbs span {
+    color: var(--text-muted);
+  }
+  .breadcrumbs span[aria-current] {
+    color: var(--text-soft);
+  }
+  .breadcrumbs__sep {
+    flex: none;
+    color: var(--text-muted);
+    opacity: .6;
+  }
+</style>

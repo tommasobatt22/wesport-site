@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
@@ -14,9 +15,10 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
   <main>
     <section id="contatti" class="section section--row section--contact section--page-head">
       <div class="split__text contact__info">
-        <div class="eyebrow text-sm">A.S.D. WE SPORT</div>
-        <h1 class="title text-3xl">Contattaci</h1>
-        <p class="text-base">Vuoi saperne di più o iscriverti? <br>Scrivici, ti risponderemo il prima possibile.</p>
+        <PageHeader eyebrow="A.S.D. WE SPORT" crumbs={[{ label: 'Contatti' }]}>
+          Contattaci
+          <Fragment slot="description">Vuoi saperne di più o iscriverti? <br>Scrivici, ti risponderemo il prima possibile.</Fragment>
+        </PageHeader>
         <address class="contact__list text-base">
           <div>
             Castelfranco Veneto (TV), <br>

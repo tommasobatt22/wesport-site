@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <Layout
@@ -11,10 +12,9 @@ import Footer from '../components/Footer.astro';
   <Header />
   <main>
     <section class="section section--column section--page-head">
-      <div class="section__head">
-        <div class="eyebrow text-sm">A.S.D. WE SPORT</div>
-        <h1 class="title text-3xl">Chi <span class="outline">siamo</span></h1>
-      </div>
+      <PageHeader eyebrow="A.S.D. WE SPORT" crumbs={[{ label: "L'associazione" }, { label: 'Chi siamo' }]}>
+        Chi <span class="outline">siamo</span>
+      </PageHeader>
       <div class="split">
         <div class="split__text">
           <p class="text-md"><b>WE Sport nasce da un'esperienza vissuta prima ancora che da un'idea.</b></p>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <Layout
@@ -11,10 +12,9 @@ import Footer from '../components/Footer.astro';
   <Header />
   <main>
     <section class="section section--column section--page-head">
-      <div class="section__head">
-        <div class="eyebrow text-sm">Missione</div>
-        <h1 class="title text-3xl">La nostra <span class="outline">missione</span></h1>
-      </div>
+      <PageHeader eyebrow="Missione" crumbs={[{ label: "L'associazione" }, { label: 'Mission' }]}>
+        La nostra <span class="outline">missione</span>
+      </PageHeader>
       <div class="prose">
         <p class="text-md">
           <b>La nostra missione è promuovere lo sport e le attività ricreative come strumenti di crescita,

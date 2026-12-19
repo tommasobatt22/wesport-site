@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <Layout
@@ -11,14 +12,13 @@ import Footer from '../components/Footer.astro';
   <Header />
   <main>
     <section class="section section--column section--page-head">
-      <div class="section__head">
-        <div class="eyebrow text-sm">Attività</div>
-        <h1 class="title text-3xl"><span class="accent">We</span> Swim</h1>
-        <p class="text-md">
+      <PageHeader eyebrow="Attività" crumbs={[{ label: 'Attività' }, { label: 'We Swim' }]}>
+        <span class="accent">We</span> Swim
+        <Fragment slot="description">
           <b>A.S.D. WE SPORT organizza corsi in acqua pensati per tutti</b>, persone normodotate e persone con
           disabilità di ogni tipo, per imparare, allenarsi e crescere insieme, dentro e fuori dalla vasca.
-        </p>
-      </div>
+        </Fragment>
+      </PageHeader>
     </section>
 
     <section class="section section--column">

@@ -646,6 +646,7 @@ b { font-weight: 700; }
 @media (max-width: 560px) {
   :root { --gutter: 20px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
+  .section--page-head { padding-top: calc(var(--header-h) + var(--space-sm)); }
   .hero { padding-bottom: var(--space-lg); }
   .split__media--about { height: 300px; }
   .form { padding: var(--space-sm); }
